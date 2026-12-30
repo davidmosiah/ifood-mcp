@@ -38,7 +38,8 @@ const deniedCheckout = await handleCheckout(
   { client, tokens, allowMutations: false, fetchImpl }
 );
 assert.equal(deniedCheckout.isError, true);
-assert.match(JSON.stringify(deniedCheckout.structuredContent), /USER_ACTION_REQUIRED|IFOOD_ALLOW_MUTATIONS/);
+assert.equal("structuredContent" in deniedCheckout, false);
+assert.match(deniedCheckout.content?.[0]?.text ?? "", /USER_ACTION_REQUIRED|IFOOD_ALLOW_MUTATIONS/);
 assert.equal(fetches, 0);
 
 fetches = 0;
